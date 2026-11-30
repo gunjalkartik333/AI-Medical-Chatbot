@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediBot - AI Medical Assistant</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div id="sidebar">
+  <div id="sidebar-header">
+    <h1>MediBot</h1>
+    <p>AI Medical Assistant</p>
+  </div>
+  <button id="new-chat-btn" onclick="newChat()">+ New Conversation</button>
+  <div id="conversations-label">History</div>
+  <div id="conv-list">
+    <div style="color:#475569;font-size:13px;padding:8px 8px;">No recent conversations</div>
+  </div>
+  <div id="sidebar-footer">Not a substitute for professional medical advice</div>
+</div>
+
+<!-- Main Area -->
+<div id="main">
+  <!-- Empty State -->
+  <div id="empty-state">
+    <div class="bot-avatar-large">&#129657;</div>
+    <h2>How can I help you today?</h2>
+    <p>I am MediBot, your clinical AI assistant. Describe your symptoms or ask about a disease — I will give you medicine suggestions and precautions.</p>
+    <div class="example-prompts">
+      <button class="example-btn" onclick="startWithPrompt('I have a headache and fever')">I have a headache and fever</button>
+      <button class="example-btn" onclick="startWithPrompt('What medicine for cold and cough?')">What medicine for cold and cough?</button>
+      <button class="example-btn" onclick="startWithPrompt('Diabetes precautions and treatment')">Diabetes precautions and treatment</button>
+    </div>
+  </div>
+
+  <!-- Chat View -->
+  <div id="chat-view">
+    <div id="chat-header">Conversation</div>
+    <div id="messages"></div>
+    <div id="input-bar">
+      <textarea id="user-input" rows="1" placeholder="Type your health question..." onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button id="send-btn" onclick="sendMessage()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div id="modal-overlay">
+  <div id="modal">
+    <h3>Delete Conversation</h3>
+    <p>Are you sure you want to delete this conversation? This cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-delete" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
